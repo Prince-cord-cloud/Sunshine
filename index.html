@@ -457,6 +457,156 @@
     }
 
     /* ==========================================================================
+       7b. NEW: Glowing "Open Your Letter" Button
+       ========================================================================== */
+    .glow-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.95rem 2.1rem;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: var(--bg-paper);
+      background: linear-gradient(135deg, #b76f80 0%, #8e4a5c 55%, #6f3548 100%);
+      border: 1px solid rgba(252, 249, 246, 0.35);
+      box-shadow:
+        0 0 0 1px rgba(183, 111, 128, 0.25),
+        0 8px 24px rgba(183, 111, 128, 0.45),
+        0 0 22px rgba(199, 139, 151, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform 0.45s var(--ease-buttery), box-shadow 0.45s var(--ease-buttery), filter 0.45s var(--ease-buttery);
+      -webkit-tap-highlight-color: transparent;
+      min-height: 52px;
+      overflow: visible;
+      z-index: 2;
+      animation: glowPulse 2.8s ease-in-out infinite;
+    }
+
+    /* Soft pulsing halo behind the button */
+    .glow-btn::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 50% 50%, rgba(199, 139, 151, 0.55) 0%, rgba(199, 139, 151, 0.22) 45%, transparent 72%);
+      filter: blur(8px);
+      z-index: -1;
+      animation: glowHalo 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Expanding ripple ring that keeps pulling the eye */
+    .glow-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      border: 1.5px solid rgba(199, 139, 151, 0.75);
+      animation: glowRipple 2.8s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        box-shadow:
+          0 0 0 1px rgba(183, 111, 128, 0.25),
+          0 8px 24px rgba(183, 111, 128, 0.45),
+          0 0 22px rgba(199, 139, 151, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        filter: brightness(1);
+      }
+      50% {
+        box-shadow:
+          0 0 0 1px rgba(183, 111, 128, 0.4),
+          0 10px 30px rgba(183, 111, 128, 0.6),
+          0 0 38px rgba(226, 160, 176, 0.85),
+          inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        filter: brightness(1.08);
+      }
+    }
+
+    @keyframes glowHalo {
+      0%, 100% {
+        opacity: 0.55;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.95;
+        transform: scale(1.06);
+      }
+    }
+
+    @keyframes glowRipple {
+      0% {
+        opacity: 0.85;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.35);
+      }
+    }
+
+    /* Inner content lift on hover */
+    .glow-btn .btn-inner {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .glow-btn .btn-sparkle {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 14px;
+      height: 14px;
+      color: #ffe4ea;
+      opacity: 0.9;
+      animation: sparkleTwinkle 2.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .glow-btn .btn-sparkle svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes sparkleTwinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.15) rotate(18deg); }
+    }
+
+    .glow-btn:hover,
+    .glow-btn:active {
+      transform: translateY(-2.5px) scale(1.03);
+      filter: brightness(1.12);
+      box-shadow:
+        0 0 0 1px rgba(183, 111, 128, 0.45),
+        0 14px 38px rgba(142, 74, 92, 0.55),
+        0 0 52px rgba(240, 180, 194, 0.95),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .glow-btn:hover .arrow {
+      transform: translateX(5px);
+    }
+
+    .glow-btn:focus-visible {
+      outline: 2px solid rgba(255, 228, 234, 0.9);
+      outline-offset: 4px;
+    }
+
+    /* ==========================================================================
        8. Section 1: Hero
        ========================================================================== */
     .hero {
@@ -584,6 +734,136 @@
       width: 100%;
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--line-soft), transparent);
+    }
+
+    /* ==========================================================================
+       9b. Hand Gesture Scroll Guide
+       ========================================================================== */
+    .scroll-guide {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 2.25rem;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: scrollGuideFadeIn 1.2s var(--ease-buttery) 0.5s forwards;
+    }
+
+    @keyframes scrollGuideFadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scroll-hand {
+      width: 44px;
+      height: 44px;
+      color: #b76f80;
+      position: relative;
+      animation: handBob 2.4s ease-in-out infinite;
+      filter: drop-shadow(0 3px 8px rgba(183, 111, 128, 0.25));
+    }
+
+    .scroll-hand svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes handBob {
+      0%, 100% {
+        transform: translateY(0) rotate(-4deg);
+      }
+      50% {
+        transform: translateY(8px) rotate(-4deg);
+      }
+    }
+
+    .scroll-trail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      margin-top: -2px;
+    }
+
+    .scroll-trail .chevron {
+      width: 10px;
+      height: 10px;
+      border-right: 1.5px solid rgba(183, 111, 128, 0.55);
+      border-bottom: 1.5px solid rgba(183, 111, 128, 0.55);
+      transform: rotate(45deg);
+      opacity: 0;
+      animation: chevronFade 2.4s ease-in-out infinite;
+    }
+
+    .scroll-trail .chevron:nth-child(1) { animation-delay: 0.2s; }
+    .scroll-trail .chevron:nth-child(2) { animation-delay: 0.6s; }
+    .scroll-trail .chevron:nth-child(3) { animation-delay: 1.0s; }
+
+    @keyframes chevronFade {
+      0% { opacity: 0; transform: rotate(45deg) translateY(-4px); }
+      40% { opacity: 0.9; }
+      100% { opacity: 0; transform: rotate(45deg) translateY(6px); }
+    }
+
+    .scroll-guide-label {
+      font-family: var(--font-script);
+      font-size: 1.15rem;
+      color: var(--accent-burgundy);
+      letter-spacing: 0.02em;
+      opacity: 0.85;
+      animation: scrollLabelPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes scrollLabelPulse {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+
+    .scroll-hand::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(183, 111, 128, 0.3);
+      transform: translate(-50%, -50%);
+      animation: handRipple 2.4s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes handRipple {
+      0% {
+        width: 44px;
+        height: 44px;
+        opacity: 0.6;
+      }
+      100% {
+        width: 90px;
+        height: 90px;
+        opacity: 0;
+      }
+    }
+
+    .scroll-guide.dismissed {
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.6s var(--ease-buttery), transform 0.6s var(--ease-buttery);
+      pointer-events: none;
+      animation: none;
+    }
+
+    .scroll-guide.dismissed .scroll-hand,
+    .scroll-guide.dismissed .scroll-hand::before,
+    .scroll-guide.dismissed .scroll-trail .chevron,
+    .scroll-guide.dismissed .scroll-guide-label {
+      animation: none;
     }
 
     /* ==========================================================================
@@ -1173,7 +1453,7 @@
     }
 
     /* ==========================================================================
-       15. NEW: Reply / Notification Section
+       15. Reply / Notification Section
        ========================================================================== */
     .reply-section {
       position: relative;
@@ -1354,6 +1634,14 @@
         width: 42px;
         height: 42px;
       }
+      .scroll-hand {
+        width: 38px;
+        height: 38px;
+      }
+      .glow-btn {
+        padding: 0.85rem 1.6rem;
+        font-size: 0.68rem;
+      }
     }
 
     @media (min-width: 700px) {
@@ -1379,8 +1667,20 @@
       .loader-sub,
       .loader-ring,
       .loader-particle,
-      .ornament-dot {
+      .ornament-dot,
+      .scroll-hand,
+      .scroll-hand::before,
+      .scroll-trail .chevron,
+      .scroll-guide-label,
+      .glow-btn,
+      .glow-btn::before,
+      .glow-btn::after,
+      .glow-btn .btn-sparkle {
         animation: none !important;
+      }
+      .scroll-guide {
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
   </style>
@@ -1432,8 +1732,15 @@
           Made with a little courage and a lot of feeling.
         </p>
         <div class="hero-anim h-d4">
-          <button type="button" class="pill-btn" id="openLetterBtn">
-            Open your letter <span class="arrow">→</span>
+          <button type="button" class="glow-btn" id="openLetterBtn">
+            <span class="btn-inner">
+              Open your letter <span class="arrow">→</span>
+            </span>
+            <span class="btn-sparkle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l1.8 5.6L19.5 9l-4.7 3.7L16.2 18 12 14.9 7.8 18l1.4-5.3L4.5 9l5.7-1.4L12 2z"/>
+              </svg>
+            </span>
           </button>
         </div>
         <p class="hero-sign hero-anim h-d5">from Miles ♡</p>
@@ -1463,6 +1770,25 @@
         <div class="keep-going reveal delay-4">
           <span>keep going</span>
           <div class="hairline"></div>
+        </div>
+
+        <!-- Hand Gesture Scroll Guide -->
+        <div class="scroll-guide" id="scrollGuide" aria-hidden="true">
+          <div class="scroll-hand">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 34V18a4 4 0 0 1 8 0v12" />
+              <path d="M30 34V14a4 4 0 0 1 8 0v18" />
+              <path d="M38 34V20a4 4 0 0 1 8 0v16" />
+              <path d="M46 36V26a4 4 0 0 1 8 0v18c0 9-6 15-14 15h-6c-8 0-14-6-14-14V36" />
+              <path d="M22 34l-4-4a3.5 3.5 0 0 1 5-5l3 3" />
+            </svg>
+          </div>
+          <div class="scroll-trail">
+            <div class="chevron"></div>
+            <div class="chevron"></div>
+            <div class="chevron"></div>
+          </div>
+          <span class="scroll-guide-label">keep scrolling, sunshine</span>
         </div>
       </section>
 
@@ -1660,7 +1986,7 @@
         </div>
       </section>
 
-      <!-- NEW: REPLY / NOTIFICATION SECTION -->
+      <!-- REPLY / NOTIFICATION SECTION -->
       <section class="reply-section" id="replySection" aria-live="polite">
         <div class="reply-card">
           <p class="reply-title">Let Miles know ♡</p>
@@ -1707,8 +2033,8 @@
       /* -----------------------------------------------------------------------
          0. Configuration — REPLACE THESE WITH MILES'S REAL CONTACT DETAILS
          ----------------------------------------------------------------------- */
-      const MILES_PHONE = '2340000000000'; // <-- Miles's phone number, digits only, no + or spaces
-      const MILES_WHATSAPP = '2340000000000'; // <-- Same number, used for wa.me link
+      const MILES_PHONE = '2340000000000';
+      const MILES_WHATSAPP = '2340000000000';
 
       const DEFAULT_MESSAGE = 'Hey Miles, I just read your letter ♡';
 
@@ -1779,7 +2105,7 @@
       updateProgressBar();
 
       /* -----------------------------------------------------------------------
-         3. IntersectionObserver Scroll Reveals
+         3. IntersectionObserver Scroll Reveals + Scroll Guide Dismissal
          ----------------------------------------------------------------------- */
       const revealItems = document.querySelectorAll('.reveal');
       const revealObserver = new IntersectionObserver(
@@ -1798,6 +2124,27 @@
       );
 
       revealItems.forEach((el) => revealObserver.observe(el));
+
+      const scrollGuide = document.getElementById('scrollGuide');
+      const thingsSection = document.getElementById('littleThings');
+
+      if (scrollGuide && thingsSection) {
+        const guideObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                scrollGuide.classList.add('dismissed');
+                guideObserver.disconnect();
+              }
+            });
+          },
+          {
+            threshold: 0.05,
+            rootMargin: '0px 0px -10% 0px',
+          }
+        );
+        guideObserver.observe(thingsSection);
+      }
 
       /* -----------------------------------------------------------------------
          4. Navigation Buttons
@@ -1847,7 +2194,6 @@
       yesBtn.addEventListener('click', () => {
         showState(stateC);
         launchPetalBurst();
-        // Reveal reply section with a gentle scroll so Sunshine knows how to reply
         const replySection = document.getElementById('replySection');
         if (replySection) {
           setTimeout(() => {
